@@ -1,0 +1,19 @@
+# Build: npm run build  →  deploy: npx wrangler deploy
+# Set API_ORIGIN to your Go API (public HTTPS). Example:
+#   npx wrangler secret put API_ORIGIN
+#   # paste https://sse-cloudflare-be.your-subdomain.workers.dev
+# Or use [vars] below (visible in dashboard).
+
+name = "sse-cloudflare-fe"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Uncomment and set after you have a public Go URL (or prefer secrets):
+[vars]
+API_ORIGIN = "https://3000.learnwithghaniy.web.id"
